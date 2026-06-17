@@ -1,0 +1,41 @@
+# E-commerce product scraper example
+
+name: "Product Scraper"
+
+urls:
+  - https://example-shop.com/products/item1
+  - https://example-shop.com/products/item2
+
+strategy: selenium  # Use selenium for JavaScript-rendered content
+
+selectors:
+  product_name: "h1.product-title"
+  price: "span.price"
+  currency: "span.currency"
+  description: "div.product-description"
+  rating: "span.rating-value"
+  reviews_count: "span.reviews-count"
+  availability: "div.stock-status"
+  
+  # Multiple elements
+  images[]: "img.product-image"
+  variants[]: "div.variant-option"
+  features[]: "li.feature-item"
+
+storage:
+  type: csv
+  path: output/products.csv
+
+settings:
+  delay: 3
+  max_retries: 5
+  timeout: 45
+  respect_robots: true
+  
+  # Selenium specific
+  browser: chrome
+  headless: true
+  
+  # Wait for specific element before scraping
+  wait_for: "div.product-details"
+  wait_time: 10

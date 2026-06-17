@@ -1,0 +1,56 @@
+# Example configuration for scraping a blog or news site
+
+name: "Blog Scraper"
+
+# List of URLs to scrape
+urls:
+  - https://example-blog.com/page1
+  - https://example-blog.com/page2
+
+# Scraping strategy: requests, selenium, or playwright
+strategy: requests
+
+# Parser type
+parser: generic
+
+# CSS selectors for data extraction
+selectors:
+  # Single element selectors
+  title: "h1.post-title"
+  author: "span.author-name"
+  date: "time.published-date"
+  content: "div.post-content"
+  
+  # Multiple elements (use [] suffix)
+  tags[]: "a.tag"
+  images[]: "img.content-image"
+  comments[]: "div.comment"
+
+# Storage configuration
+storage:
+  type: json  # json, csv, or sqlite
+  path: output/blog_data.json
+
+# Scraping settings
+settings:
+  # Delay between requests (seconds)
+  delay: 2
+  
+  # Maximum number of retries on failure
+  max_retries: 3
+  
+  # Request timeout (seconds)
+  timeout: 30
+  
+  # Respect robots.txt
+  respect_robots: true
+  
+  # Rotate user agent
+  rotate_user_agent: true
+  
+  # Custom user agent (optional)
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  
+  # Browser settings (for selenium/playwright)
+  browser: chrome
+  headless: true
