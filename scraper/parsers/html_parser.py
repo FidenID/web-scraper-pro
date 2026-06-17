@@ -34,10 +34,10 @@ class HTMLParser:
         
         for key, selector in self.selectors.items():
             try:
-                if selector.endswith("[]"):  # Multiple elements
-                    selector = selector[:-2]
+                if key.endswith("[]"):  # Multiple elements
+                    clean_key = key[:-2]  # Remove [] from key
                     elements = soup.select(selector)
-                    data[key] = [self._extract_value(el, base_url) for el in elements]
+                    data[clean_key] = [self._extract_value(el, base_url) for el in elements]
                 else:  # Single element
                     element = soup.select_one(selector)
                     data[key] = self._extract_value(element, base_url) if element else None
